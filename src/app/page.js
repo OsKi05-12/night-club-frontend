@@ -57,12 +57,7 @@ export default async function Home() {
       content: item.content,
       facebook: item.facebook,
       twitter: item.twitter,
-      src:
-        item.id === 1
-          ? "/assets/content-img/testimonial_3.jpg"
-          : item.id === 3
-            ? "/assets/content-img/testimonial_1.jpg"
-            : new URL(item.asset.url, apiUrl).href,
+      src: new URL(item.asset.url, apiUrl).href,
       alt: item.asset.alt,
     }));
   } catch (error) {
