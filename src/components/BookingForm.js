@@ -1,5 +1,6 @@
 "use client";
 
+import confetti from "canvas-confetti";
 import { useState } from "react";
 
 const tables = Array.from({ length: 15 }, (_, index) => {
@@ -89,6 +90,13 @@ export default function BookingForm({
 
       if (result.success) {
         form.reset();
+
+        confetti({
+          particleCount: 150,
+          spread: 90,
+          origin: { y: 0.6 },
+          disableForReducedMotion: true,
+        });
       }
     } catch {
       setMessage(
