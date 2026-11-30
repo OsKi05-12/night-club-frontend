@@ -1,8 +1,11 @@
+import { connection } from "next/server";
 import TopNav from "../../components/TopNav";
 import PageHeader from "../../components/PageHeader";
 import EventSearch from "../../components/EventSearch";
 
 export default async function EventsPage() {
+  await connection();
+
   const apiUrl = process.env.API_URL || "http://localhost:4000";
 
   let events = [];
