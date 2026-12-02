@@ -4,121 +4,21 @@ import { useState } from "react";
 import ReadMoreButton from "./ReadMoreButton";
 
 export default function EventSearch({ events }) {
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
 
-  const categories = [
-    ...new Set(events.map((event) => event.category).filter(Boolean)),
-  ].sort();
-
-  const filteredEvents = events.filter((event) => {
-    const matchesSearch = event.title
-      .toLowerCase()
-      .includes(search.trim().toLowerCase());
-
-    const matchesCategory = category === "all" || event.category === category;
-
-    return matchesSearch && matchesCategory;
-  });
-
   const eventsPerPage = 3;
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredEvents.length / eventsPerPage),
-  );
+  const totalPages = Math.max(1, Math.ceil(events.length / eventsPerPage));
 
   const activePage = Math.min(currentPage, totalPages);
   const startIndex = (activePage - 1) * eventsPerPage;
 
-  const visibleEvents = filteredEvents.slice(
-    startIndex,
-    startIndex + eventsPerPage,
-  );
-
-  const fieldClass =
-    "min-h-11 w-full border border-zinc-500 bg-black px-4 py-3 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-500";
-
-  function clearFilters() {
-    setSearch("");
-    setCategory("all");
-    setCurrentPage(1);
-  }
+  const visibleEvents = events.slice(startIndex, startIndex + eventsPerPage);
 
   return (
     <div>
-      <div className="mx-auto max-w-7xl px-6 pb-10">
-        <div className="grid gap-6 md:grid-cols-2">
-          <div>
-            <label
-              htmlFor="event-search"
-              className="mb-2 block text-sm font-semibold"
-            >
-              Search events
-            </label>
-
-            <input
-              id="event-search"
-              type="search"
-              placeholder="Search by event name..."
-              value={search}
-              onChange={(event) => {
-                setSearch(event.target.value);
-                setCurrentPage(1);
-              }}
-              className={fieldClass}
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="event-category"
-              className="mb-2 block text-sm font-semibold"
-            >
-              Category
-            </label>
-
-            <select
-              id="event-category"
-              value={category}
-              onChange={(event) => {
-                setCategory(event.target.value);
-                setCurrentPage(1);
-              }}
-              className={fieldClass}
-            >
-              <option value="all">All categories</option>
-
-              {categories.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <p role="status" className="text-sm text-zinc-300">
-            {filteredEvents.length}{" "}
-            {filteredEvents.length === 1 ? "event" : "events"} found
-          </p>
-
-          {(search !== "" || category !== "all") && (
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="min-h-11 cursor-pointer px-3 text-sm underline underline-offset-4 hover:text-pink-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-500"
-            >
-              Clear filters
-            </button>
-          )}
-        </div>
-      </div>
-
-      {filteredEvents.length === 0 ? (
+      {events.length === 0 ? (
         <p className="px-6 py-12 text-center text-zinc-300">
-          No events match your search. Try another name or category.
+          No events available right now.
         </p>
       ) : (
         <div className="mx-auto max-w-7xl">
