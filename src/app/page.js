@@ -9,7 +9,6 @@ import Newsletter from "../components/Newsletter";
 import MusicPlayer from "../components/MusicPlayer";
 import LatestVideo from "../components/LatestVideo";
 import Loader from "../components/Loader";
-import FAQ from "../components/FAQ";
 
 export default async function Home() {
   await connection();
@@ -90,8 +89,6 @@ export default async function Home() {
         <Testimonials testimonials={testimonials} />
 
         <Newsletter />
-
-        <FAQ />
       </main>
     </>
   );
