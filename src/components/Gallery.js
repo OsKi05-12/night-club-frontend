@@ -1,3 +1,4 @@
+// AI: ChatGPT har bidraget med kodeforslag til galleriets animationer og billedinteraktioner.
 "use client";
 
 import { useEffect, useRef, useState } from "react";

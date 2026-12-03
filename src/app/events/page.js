@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import TopNav from "../../components/TopNav";
 import PageHeader from "../../components/PageHeader";
 import EventSearch from "../../components/EventSearch";
+// AI: ChatGPT har bidraget med kodeforslag til sidens opbygning og visning af events.
 
 export default async function EventsPage() {
   await connection();

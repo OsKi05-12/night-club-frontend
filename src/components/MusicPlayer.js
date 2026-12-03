@@ -1,3 +1,4 @@
+// AI: ChatGPT har bidraget med kodeforslag til musikafspillerens funktionalitet og brugerinteraktion.
 "use client";
 
 import { useState } from "react";
