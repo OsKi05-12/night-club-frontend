@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* AI: ChatGPT har bidraget med kodeforslag til CSS-animationer,
+keyframes, transitions og visuelle effekter. */
 
 :root {
   --background: oklch(100% 0 0);

@@ -2,6 +2,7 @@ import { revalidatePath } from "next/cache";
 import TopNav from "../../components/TopNav";
 import PageHeader from "../../components/PageHeader";
 import BookingForm from "../../components/BookingForm";
+// AI: ChatGPT har bidraget med kodeforslag til bookingfunktionalitet, formularvalidering og fejlhåndtering.
 
 export default async function BookingPage({ searchParams }) {
   const { eventId } = await searchParams;
