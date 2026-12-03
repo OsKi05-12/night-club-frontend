@@ -71,7 +71,6 @@ export default async function BookingPage({ searchParams }) {
     let reservation;
 
     try {
-      // Hent eventets dato fra API'et frem for browseren.
       const eventResponse = await fetch(`${apiUrl}/events/${selectedEventId}`, {
         cache: "no-store",
       });
